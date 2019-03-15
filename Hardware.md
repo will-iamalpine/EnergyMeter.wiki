@@ -1,11 +1,11 @@
 # Hardware Iteration 1
 ![Iteration 1](https://user-images.githubusercontent.com/535863/54455833-f57ee780-4719-11e9-8de6-ccf7157c520f.png)
 
-We started the project from scratch, using a Raspberry Pi, an analog-digital converter, and a plug-in AC-AC adapter. This was limited to sampling voltage waveform only, and we encountered numerous challenges such as sampling rate, aliasing, and noise. This proved insufficient for our needs and would consume too much time to continue development, so we made the decision to transition to an open-source energy monitor, EmonPi.
-
+We started the project from scratch, using a Raspberry Pi, an analog-digital converter, and a plug-in AC-AC adapter. This was limited to sampling voltage waveform only, and we encountered numerous challenges such as sampling rate, aliasing, and noise. This proved insufficient for our needs and would consume too much time to continue development, so we made the decision to transition to an open-source energy monitor, EmonPi. Below is our rationale:
 
 | Ground-Up Hardware: | EmonPi |
 | ------------- | ------------- |
+|   |  |
 | PROS | PROS  |
 | Deep-dive into hardware development  | Accelerated schedule  |
 | Poor sample rate w/MPC3008 ADC  | Integrated Voltage & Current pi shield w/ dedicated ATMega328 & 10-bit ADC  |
