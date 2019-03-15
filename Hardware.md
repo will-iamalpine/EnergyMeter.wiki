@@ -1,5 +1,5 @@
 # Hardware Iteration 1
-[Iteration 1](https://i.imgur.com/2nqlFUk.jpg)
+[Iteration 1](https://user-images.githubusercontent.com/535863/54455833-f57ee780-4719-11e9-8de6-ccf7157c520f.png)
 
 # Hardware Iteration 2 (Final)
 ![ba](https://user-images.githubusercontent.com/535863/54455501-39bdb800-4719-11e9-9e0d-252db1ef78da.png)
