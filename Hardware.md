@@ -1,7 +1,7 @@
 # Hardware Iteration 1
 ![Iteration 1](https://user-images.githubusercontent.com/8934290/54461480-e869f480-4729-11e9-992c-d563a5bb2567.png)
 
-To begin measuring voltage, we started the project from scratch using the [OpenEnergyMonitor](https://learn.openenergymonitor.org/electricity-monitoring/voltage-sensing/measuring-voltage-with-an-acac-power-adapter) documentation, using a Raspberry Pi, an analog-digital converter, and a plug-in AC-AC adapter. Along the way, we learned a ton about AC power, and encountered numerous challenges related to sampling rate, aliasing, and noise. We discovered that this path would consume too much time, so we made the decision to transition to an open-source energy monitor, EmonPi. Below is our rationale:
+To begin measuring voltage, we started the project from scratch using the [OpenEnergyMonitor](https://learn.openenergymonitor.org/electricity-monitoring/voltage-sensing/measuring-voltage-with-an-acac-power-adapter) documentation, using a Raspberry Pi, an analog-digital converter, and a plug-in AC-AC adapter. Along the way we learned the fundamentals of AC power, and encountered numerous challenges related to sampling rate, aliasing, and noise. We discovered that this path would consume too much time, so we made the decision to transition to an open-source energy monitor, EmonPi. Below is our rationale:
 
 | Ground-Up Hardware: | EmonPi |
 | ------------- | ------------- |
@@ -20,10 +20,10 @@ To begin measuring voltage, we started the project from scratch using the [OpenE
 | Less conceptual value-added  |   |
 | More time on hardware, less on ML  |   |
 
-# Hardware Iteration 2 (Final)
+# Hardware Iteration 2 
 ![Iteration 2](https://user-images.githubusercontent.com/535863/54455501-39bdb800-4719-11e9-9e0d-252db1ef78da.png)
 
-We used an emonPi which is an open-hardware Raspberry Pi and Arduino based energy monitoring unit, 1 clip-on CT sensor to monitor a single-phase AC circuit, and a plug-in AC-AC adapter to measure VRMS. The emonPi offers a ATMega328 shield that allowed us to significantly increase the sampling rate to produce more accurate waveforms. Additionally, the functions built in pre-calculated many features  
+We used an emonPi which is an open-hardware Raspberry Pi and Arduino based energy monitoring unit, 1 clip-on CT sensor to monitor a single-phase AC circuit, and a plug-in AC-AC adapter to measure VRMS. The emonPi offers a ATMega328 shield that allowed us to significantly increase the sampling rate to produce more accurate waveforms.  
 We trained on several common household devices which include: 
 * Hair dryer
 * Induction cooktop
@@ -32,8 +32,8 @@ We trained on several common household devices which include:
 * Hot water kettle
 * LED digital picture frame
 
-# Hardware Iteration 3
-* We chose to keep the hardware unchanged for our third milestone for the following reasons:
-* Simplicity keeps the product extensible for future development
-* Little room for improvement given we are building atop an existing product
-* Hardware is not customer-facing, and lives in a circuit breaker. 
+# Hardware Iteration 3 (Final)
+We chose to keep the hardware unchanged for our third milestone for the following reasons:
+* Simplicity keeps the product extensible for future development in the open-source community
+* Little room for improvement in the product design, given we are building atop an existing product
+* Hardware is not customer-facing, as it resides in a circuit breaker. 
