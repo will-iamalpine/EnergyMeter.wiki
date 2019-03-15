@@ -6,13 +6,13 @@ We started the project from scratch, using a Raspberry Pi, an analog-digital con
 
 | Ground-Up Hardware: | EmonPi |
 | ------------- | ------------- |
-| DIY PROS | EmonPi PROS  |
+| PROS | PROS  |
 | Deep-dive into hardware development  | Accelerated schedule  |
 | Poor sample rate w/MPC3008 ADC  | Integrated Voltage & Current pi shield w/ dedicated ATMega328 & 10-bit ADC  |
 | Deep-dive into hardware development  | Build atop existing development & learn from others   |
 |   | Extensible, open-source platform   |
 |   | More time on ML and less bitbanging  |
-| DIY CONS  | EmonPi CONS  |
+| CONS | CONS |
 | Reinvent the wheel  | Firmware modifications  |
 | Moving slowly  | Conversion from EU to US power standards  |
 | More time on hardware, less on ML  |   |
