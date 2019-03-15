@@ -10,7 +10,7 @@ To build the electronic signature of an appliance we modified the existing firmw
 
 
 # Data Cleaning
-The packets are decoded according to the RF12 structure and fed into a rolling window. The rolling window is used to capture data in the same shape as the time series data samples we used to train our model.  The data is padded or trimmed to a set length and centered and scaled to assist with classification.  After these transformations, the reshaped windows are fed into the classification model for appliance identification. 
+Several functions were written to decode and format the collected data appropriately. The packets are decoded according to the RF12 structure and fed into a rolling window. A rolling window is used to capture data in the same shape as the time series data samples we used to train our model. Data is padded or trimmed to a set length and centered and scaled to assist with classification. After these transformations, the reshaped windows are fed into the classification model for appliance identification. 
 
 # Classification Model Overview
 Our model was constructed with Keras & Tensorflow. This is a multi-class classification problem. There is some overlap among electronic signatures of appliances with similar electrical components (a toaster and a hot plate are both resistive loads and it follows that they would have similar load signatures). If we were implementing classification at a finer level there may be some overlap among different make/models in appliance types, however this is beyond the scope of our project, so it is not our concern.
