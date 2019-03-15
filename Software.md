@@ -1,7 +1,15 @@
-# Machine Learning Overview
-Our model was constructed with Keras & Tensorflow. This is a multi-class classification problem. There is some overlap among electronic signatures of appliances with similar electrical components (a toaster and a hot plat are both resistive loads and it follows that they would have similar load signatures). If we were implementing classification at a finer level there may be some overlap among different make/models in appliance types, however this is beyond the scope of our project, so it is not our concern.
+The software components of this project collected, cleaned, and fed the data into our classification models.  Below are the descriptions of our software and machine learning development efforts.  
 
-# Featureset Description
+# Firmware Modifications
+To build the electronic signature of an appliance we modified the existing firmware on the emonPi to collect the features necessary and sample at a sufficient rate.  Besides voltage and current, these features include phase angle, power factor, real power, reactive power, and apparent power.  We calibrated the voltage and current measurements using [a Kill-A-Watt meter](http://www.p3international.com/products/p4400.html) to verify that our measurements were accurate.  Built-in functions in the emonpi were enabled to remove any noise present in the measurements.  The measurements are made using the ATMega shield attached to the emonPi and converted into bits to be sent to the serial port on the pi.  Measurements are sent from the ATMega chip using [the RF12 packet structure](https://jeelabs.org/2011/06/09/rf12-packet-format-and-design/) and we modified the firmware to send a packet containing our feature measurement data.  This packet is read in through the serial port on the pi by a Python script which decodes/cleans the packet and performs the appliance classification.  
+
+# Data Cleaning
+The packets are decoded according to the RF12 structure and fed into a rolling window. The rolling window is used to capture data in the same shape as the time series data samples we used to train our model.  The data is padded or trimmed to a set length and centered and scaled to assist with classification.  After these transformations, the reshaped windows are fed into the classification model for appliance identification. 
+
+# Classification Model Overview
+Our model was constructed with Keras & Tensorflow. This is a multi-class classification problem. There is some overlap among electronic signatures of appliances with similar electrical components (a toaster and a hot plate are both resistive loads and it follows that they would have similar load signatures). If we were implementing classification at a finer level there may be some overlap among different make/models in appliance types, however this is beyond the scope of our project, so it is not our concern.
+
+# Feature Description
 Using the EmonPi, we collected the appliance type (inputted by user), and the consumption signature of the device in a CSV format. These fields include: time, power factor, phase angle, real/reactive/apparent power, and RMS voltage/current. This constitutes 8 features that are recorded in a rolling window, which is used to perform the classification. 
 
 # Data Collection Procedure 
