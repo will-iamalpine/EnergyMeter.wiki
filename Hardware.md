@@ -23,7 +23,7 @@ To begin measuring voltage, we started the project from scratch using the [OpenE
 # Hardware Iteration 2 
 ![Iteration 2](https://user-images.githubusercontent.com/535863/54455501-39bdb800-4719-11e9-9e0d-252db1ef78da.png)
 
-We used an emonPi which is an open-hardware Raspberry Pi and Arduino based energy monitoring unit, 1 clip-on CT sensor to monitor a single-phase AC circuit, and a plug-in AC-AC adapter to measure VRMS. The emonPi offers a ATMega328 shield that allowed us to significantly increase the sampling rate to produce more accurate waveforms.  
+We used an [EmonPi](https://github.com/openenergymonitor/emonpi) which is an open-hardware Raspberry Pi and Arduino based energy monitoring unit, 1 [clip-on current sensor](https://openenergymonitor.com/100a-max-clip-on-current-sensor-ct/) to monitor a single-phase circuit, and a plug-in AC-AC adapter to measure VRMS. The emonPi offers a ATMega328 shield that allowed us to build atop a significantly developed arduino firmware library, [EmonLib](https://github.com/openenergymonitor/EmonLib), enablig the increase in both sampling rate and accuracy to produce more calibrated feature sets to be used for ML classification.  
 We trained on several common household devices which include: 
 * Hair dryer
 * Induction cooktop
@@ -36,4 +36,4 @@ We trained on several common household devices which include:
 We chose to keep the hardware unchanged for our third milestone for the following reasons:
 * Simplicity keeps the product extensible for future development in the open-source community
 * Little room for improvement in the product design, given we are building atop an existing product
-* Hardware is not customer-facing, as it resides in a circuit breaker. 
+* Hardware is not customer-facing, as it resides in a circuit breaker
