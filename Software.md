@@ -55,4 +55,3 @@ At the time of writing, real-life testing has been limited, due to time constrai
 * Implement behavioral change studies
 
 
-How will you test how well your final product works? 
