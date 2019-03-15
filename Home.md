@@ -14,4 +14,4 @@ Provide a proof of concept residential energy disaggregation feedback mechanism 
 #TODO
 
 #Project Requirements
-What requirements does the project have? For example, what accuracy do you need to create a compelling experience? How fast does it need to run? Are there any privacy concerns? Etc...: In the intended use case, the device would identify appliances that were plugged-in in real time. Thus the model would have to identify the appliance nearly instantaneously. The detail of the classification (not simply the type of appliance, but make, model, etc) would also be a prority for a compelling experience, however this is less of a priority within the scope of our proof of concept.
+In the intended use case, the device would identify appliances that were plugged-in in real time. Thus the model would have to identify the appliance nearly instantaneously. The detail of the classification (not simply the type of appliance, but make, model, etc) would also be a priority for a compelling experience, however this is less of a priority within the scope of our proof of concept.
