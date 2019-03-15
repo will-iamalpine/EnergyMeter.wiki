@@ -5,6 +5,8 @@ To build the electronic signature of an appliance we modified the existing firmw
 
 ![https://wiki.openenergymonitor.org/index.php/EmonPi](https://user-images.githubusercontent.com/7257165/54460789-cbccbd00-4727-11e9-8ed1-ccdff6085114.png)
 
+
+
 # Data Cleaning
 The packets are decoded according to the RF12 structure and fed into a rolling window. The rolling window is used to capture data in the same shape as the time series data samples we used to train our model.  The data is padded or trimmed to a set length and centered and scaled to assist with classification.  After these transformations, the reshaped windows are fed into the classification model for appliance identification. 
 
