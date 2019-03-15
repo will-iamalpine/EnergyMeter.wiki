@@ -1,5 +1,7 @@
 # Hardware Iteration 1
 ![Iteration 1](https://user-images.githubusercontent.com/535863/54455833-f57ee780-4719-11e9-8de6-ccf7157c520f.png)
+We started the project from scratch, using a Raspberry Pi and breakout board, but due to the complexities of sampling voltage and current waveform at a sufficient sampling rate, proved insufficient for our needs. 
+
 
 # Hardware Iteration 2 (Final)
 ![Iteration 2](https://user-images.githubusercontent.com/535863/54455501-39bdb800-4719-11e9-9e0d-252db1ef78da.png)
