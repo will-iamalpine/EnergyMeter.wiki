@@ -12,6 +12,7 @@ We started the project from scratch, using a Raspberry Pi, an analog-digital con
 | Deep-dive into hardware development  | Build atop existing development & learn from others   |
 |   | Extensible, open-source platform   |
 |   | More time on ML and less bitbanging  |
+|   |  |
 | CONS | CONS |
 | Reinvent the wheel  | Firmware modifications  |
 | Moving slowly  | Conversion from EU to US power standards  |
