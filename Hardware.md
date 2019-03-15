@@ -1,7 +1,31 @@
 # Hardware Iteration 1
 ![Iteration 1](https://user-images.githubusercontent.com/535863/54455833-f57ee780-4719-11e9-8de6-ccf7157c520f.png)
 
-We started the project from scratch, using a Raspberry Pi, a breakout board, and a plug-in AC-AC adapter, but due to the complexities of sampling voltage and current waveform at a sufficient sampling rate, proved insufficient for our needs. 
+We started the project from scratch, using a Raspberry Pi, an analog-digital converter, and a plug-in AC-AC adapter. This was limited to sampling voltage waveform only, and we encountered numerous challenges such as sampling rate, aliasing, and noise. This proved insufficient for our needs and would consume too much time to continue development, so we made the decision to transition to an open-source energy monitor, EmonPi.
+
+
+| Ground-Up Hardware: | Second Header |
+| ------------- | ------------- |
+| PROS | PROS  |
+| Deep-dive into hardware development  | Content Cell  |
+| Poor sample rate w/MPC3008 ADC  | Content Cell  |
+| Deep-dive into hardware development  | Content Cell  |
+| Ground-up development process  | Content Cell  |
+| Ground-up development process  | Content Cell  |
+| Ground-up development process  | Content Cell  |
+| Ground-up development process  | Content Cell  |
+
+Ground-Up Hardware:
+PROS
+Deep-dive into hardware development
+Poor sample rate w/MPC3008 ADC
+Ground-up development process
+
+CONS
+Reinvent the wheel
+Moving slowly
+More time on hardware, less on ML
+Less conceptual value-added
 
 
 # Hardware Iteration 2 (Final)
