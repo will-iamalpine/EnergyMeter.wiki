@@ -1,5 +1,5 @@
 # Machine Learning Overview
-This is a multi-class classification problem. There is some overlap among electronic signatures of appliances with similar electrical components (a toaster and a hot plat are both resistive loads and it follows that they would have similar load signatures). If we were implementing classification at a finer level there may be some overlap among different make/models in appliance types, however this is beyond the scope of our project, so it is not our concern.
+Our model was constructed with Keras & Tensorflow. This is a multi-class classification problem. There is some overlap among electronic signatures of appliances with similar electrical components (a toaster and a hot plat are both resistive loads and it follows that they would have similar load signatures). If we were implementing classification at a finer level there may be some overlap among different make/models in appliance types, however this is beyond the scope of our project, so it is not our concern.
 
 # Featureset Description
 Using the EmonPi, we collected the appliance type (inputted by user), and the consumption signature of the device in a CSV format. These fields include: time, power factor, phase angle, real/reactive/apparent power, and RMS voltage/current. This constitutes 8 features that are recorded in a rolling window, which is used to perform the classification. 
@@ -15,7 +15,13 @@ Due due our previously defined scope, we chose to limit the detail of the applia
 
 # Neural Network Model Design/Architecture
 For simplicity, we chose a three-layer dense network. There was no significant performance difference between architectures that warranted additional work. We are still studying our model, but focusing on real-world data collection, and less on model accuracy.
-![LINK](https://imgur.com/a/vZO6pBo)
 ![Image](https://user-images.githubusercontent.com/8934290/54455367-d7fd4e00-4718-11e9-9492-52c09460da44.png)
+
+# Hyperparameters Of Model
+* Optimization algorithm: adam
+* Training: 20 epochs
+* Regularization: relu and softmax (final layer)
+
+How will you evaluate the progress of your training. Do you think your validation accuracy will reflect real life? This is a low-precision application, as it is used to inform behavioral change. The validation accuracy will be sufficient for real-life feedback
 
 # Data Augmentation
