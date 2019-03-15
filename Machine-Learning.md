@@ -8,10 +8,10 @@ Using the EmonPi, we collected the appliance type (inputted by user), and the co
 Data collection was done manually. We wrote a script which prompts the user for the type of the appliance being sampled. This is used to label a window of data containing different electronic signature features over a set time period. After the type of the appliance is entered, the script starts a short countdown before prompting the user to initiate the appliance. The script has built in error detection that halts collection for various reasons including erroneous power data, serial read errors, and output errors. Each sample is saved to a CSV which is then added to the training dataset.
 
 # Dataset Training
-Given the simplicity of our neural network, we initially attempted a run with 20 samples for each device. This gave us a 60% accuracy rate. Along the way, we discovered numerous issues with our data formatting, so rewrote our data pipeline. After tuning our model, we achieved ~90% accuracy with 100 samples per device.
+Given the simplicity of our neural network, we initially attempted a run with 20 samples for each device. This gave us a 60% accuracy rate. Along the way, we discovered numerous issues with our data formatting, so rewrote our data pipeline. After tuning our model, we achieved ~90% accuracy with 100 samples per device, with a total of around 700 samples.
 
 # Dataset Labels
-Due due our previously defined scope, we chose to limit the detail of the appliance classification to seven appliances for our proof of concept. Labels are used to describe the appliance class (heatpad, kettle, laptop, inductioncooktop, hairdryer). During training data collection, the appliance label is input at the start of each session, and the files are automatically incremented with the run number. There is little room for interpretation regarding appliance labels on behalf of the user, so it is unlikely there is any bias inserted.
+Due due our previously defined scope, we chose to limit the detail of the appliance classification to seven appliances for our proof of concept. Labels are used to describe the appliance class (e.g. heatpad, kettle, laptop, induction cooktop, hairdryer). During training data collection, the appliance label is input at the start of each session, and the files are automatically incremented with the run number. There is little room for interpretation regarding appliance labels on behalf of the user, so it is unlikely there is any bias inserted.
 
 # Neural Network Model Design/Architecture
 For simplicity, we chose a three-layer dense network. There was no significant performance difference between architectures that warranted additional work. We are still studying our model, but focusing on real-world data collection, and less on model accuracy.
@@ -22,6 +22,23 @@ For simplicity, we chose a three-layer dense network. There was no significant p
 * Training: 20 epochs
 * Regularization: relu and softmax (final layer)
 
-How will you evaluate the progress of your training. Do you think your validation accuracy will reflect real life? This is a low-precision application, as it is used to inform behavioral change. The validation accuracy will be sufficient for real-life feedback
+#Training/Validation
+This is a low-precision application, as it is used to inform behavioral change. The validation accuracy will be sufficient for real-time feedback, though if this were a commercial product much more development would be needed.
 
-# Data Augmentation
+# Data Preprocessing & Augmentation 
+One approach we took to reduce overfitting involved a random window shrink/stretch, inspired by [this paper](https://aaltd16.irisa.fr/files/2016/08/AALTD16_paper_9.pdf). The size of the random sample is equal to 1/10 of the size of the source array, and replaces sample with pair-wise average of sample indices. This was fed in using the ImageDataGenerator object, which performs the preprocessing function during each epoch, thus enhancing our dataset.
+
+# Deployment
+Given the size/complexity of the model, we deployed it on the raspberry pi locally. It was saved using the Keras Model Checkpoint cp_callback function. Given the time allotted, it is not possible to deploy this product as it stands, being purely a proof of concept. The device is intended to support one household at a time, and will struggle to distinguish between appliances of similar power consumption habits.
+
+#Testing
+At the time of writing, real-life testing has been limited, due to time constraints.
+
+#Future Work
+* Increase training dataset
+* Develop simultaneous usage classification algorithm
+* Train on multiple-state appliances (e.g. low, medium, high)
+* Develop two and three-phase monitoring system
+
+
+How will you test how well your final product works? We have been testing it in Ricky's home and at GIX for the past two weeks. The product is nowhere near commercial-scale deployment, so testing has been limited to small-scale.
