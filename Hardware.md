@@ -2,7 +2,7 @@
 ![Iteration 1](https://user-images.githubusercontent.com/8934290/54461480-e869f480-4729-11e9-992c-d563a5bb2567.png)
 ![image](https://user-images.githubusercontent.com/8934290/54462378-caea5a00-472c-11e9-8b2f-a4a9cac0d015.png)
 
-To begin measuring voltage, we started the project from scratch using the [OpenEnergyMonitor](https://learn.openenergymonitor.org/electricity-monitoring/voltage-sensing/measuring-voltage-with-an-acac-power-adapter) documentation, using a Raspberry Pi, an analog-digital converter, and a plug-in AC-AC adapter. Along the way we learned the fundamentals of AC power, and encountered numerous challenges related to sampling rate, aliasing, and noise. We discovered that this path would consume too much time, so we made the decision to transition to an open-source energy monitor, EmonPi. Below is our rationale:
+To begin measuring voltage, we started the project from scratch using the [OpenEnergyMonitor](https://learn.openenergymonitor.org/electricity-monitoring/voltage-sensing/measuring-voltage-with-an-acac-power-adapter) documentation, using a Raspberry Pi, an analog-digital converter, and a plug-in AC-AC adapter. Along the way we learned the fundamentals of AC power, and encountered numerous challenges related to sampling rate, aliasing, and noise. We discovered that this path would consume too much time, so we made the decision to transition to an open-source energy monitor, EmonPi. Below the rationale for our decision:
 
 | Ground-Up Hardware: | EmonPi |
 | ------------- | ------------- |
@@ -12,12 +12,12 @@ To begin measuring voltage, we started the project from scratch using the [OpenE
 | Learn signal-processing fundamentals  | Integrated Voltage & Current pi shield w/ dedicated ATMega328 & 10-bit ADC  |
 | Build custom ADC firmware to suit our sampling needs  | Build atop existing development & learn from others   |
 |   | Extensible, open-source platform   |
-|   | More time on ML and less bitbanging  |
+|   | More time on ML and less bit-banging  |
 |   |  |
 | CONS | CONS |
 | Reinvent the wheel  | Firmware modifications  |
 | Moving slowly  | Conversion from EU to US power standards  |
-| More time on hardware, less on ML  |   |
+| More time on hardware, less on ML  | Modifying a complex product ecosystem  |
 | Less conceptual value-added  |   |
 | More time on hardware, less on ML  |   |
 
