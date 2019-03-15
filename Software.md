@@ -36,19 +36,19 @@ For simplicity, we chose a three-layer dense network. There was no significant p
 * Training: 20 epochs
 * Regularization: relu and softmax (final layer)
 
-#Training/Validation
+# Training/Validation
 This is a low-precision application, as it is used to inform behavioral change. The validation accuracy will be sufficient for real-time feedback, though if this were a commercial product much more development would be needed.
 
 # Data Preprocessing & Augmentation 
-Due to the challenges of collecting enough data to sufficiently train a neural network, we explored the path of data augmentation to increase our dataset. Our approach to reduce overfitting involved a random application of a stretch or a shrink to the window, inspired by [this paper](https://aaltd16.irisa.fr/files/2016/08/AALTD16_paper_9.pdf). The function chooses a random sample equal to 1/10 of the size of the source array, and replaces sample with pair-wise average of sample indices. This was fed in using the ``[Keras Image Datagenerator](https://keras.io/preprocessing/image/)`` object, which performs the preprocessing function during each epoch, thus enhancing our training dataset.
+Due to the challenges of collecting enough data to sufficiently train a neural network, we explored the path of data augmentation to increase our dataset. Our approach to reduce overfitting involved a random application of a stretch or a shrink to the window, inspired by [this paper](https://aaltd16.irisa.fr/files/2016/08/AALTD16_paper_9.pdf). The function chooses a random sample equal to 1/10 of the size of the source array, and replaces sample with pair-wise average of sample indices. This was fed in using the [Keras Image Datagenerator](https://keras.io/preprocessing/image/) object, which performs the preprocessing function during each epoch, thus enhancing our training dataset.
 
 # Deployment
 Given the small size / low complexity of the model, we deployed it on the raspberry pi locally. It was saved using the Keras Model Checkpoint cp_callback function. Given the time allotted, it is not possible to deploy this product as it stands, being purely a proof of concept. The device is intended to support one household at a time, and will struggle to distinguish between appliances of similar power consumption habits.
 
-#Testing
+# Testing
 At the time of writing, real-life testing has been limited, due to time constraints. We limited testing to one week at a team member's home, and at GIX. The product is nowhere near commercial-scale deployment, so testing has been limited to small-scale.
 
-#Future Work
+# Future Work
 * Increase training dataset
 * Develop simultaneous usage classification algorithm
 * Train on multiple-state appliances (e.g. low, medium, high)
