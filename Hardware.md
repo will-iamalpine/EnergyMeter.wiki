@@ -9,8 +9,8 @@ To begin measuring voltage, we started the project from scratch using the [OpenE
 |   |  |
 | PROS | PROS  |
 | Deep-dive into hardware development  | Accelerated schedule  |
-| Poor sample rate w/MPC3008 ADC  | Integrated Voltage & Current pi shield w/ dedicated ATMega328 & 10-bit ADC  |
-| Deep-dive into hardware development  | Build atop existing development & learn from others   |
+| Learn signal-processing fundamentals  | Integrated Voltage & Current pi shield w/ dedicated ATMega328 & 10-bit ADC  |
+| Build custom ADC firmware to suit our sampling needs  | Build atop existing development & learn from others   |
 |   | Extensible, open-source platform   |
 |   | More time on ML and less bitbanging  |
 |   |  |
