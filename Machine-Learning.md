@@ -15,6 +15,6 @@ Due due our previously defined scope, we chose to limit the detail of the applia
 
 # Neural Network Model Design/Architecture
 For simplicity, we chose a three-layer dense network. There was no significant performance difference between architectures that warranted additional work. We are still studying our model, but focusing on real-world data collection, and less on model accuracy.
-![Image](https://drive.google.com/file/d/1orgRRQQEZwo5gt4Ymhn3z4LFXSeCywcS/view?usp=sharing)
+![](https://imgur.com/a/vZO6pBo)
 
 # Data Augmentation
