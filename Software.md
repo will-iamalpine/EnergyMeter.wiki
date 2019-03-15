@@ -1,10 +1,12 @@
 The software components of this project collected, cleaned, and fed the data into our classification models.  Below are the descriptions of our software and machine learning development efforts.  
 
 # Firmware Modifications
-To build the electronic signature of an appliance we modified the existing firmware on the emonPi to collect the features necessary and sample at a sufficient rate.  Besides voltage and current, these features include phase angle, power factor, real power, reactive power, and apparent power.  We calibrated the voltage and current measurements using [a Kill-A-Watt meter](http://www.p3international.com/products/p4400.html) to verify that our measurements were accurate.  Built-in functions in the emonpi were enabled to remove any noise present in the measurements.  The measurements are made using the ATMega shield attached to the emonPi and converted into bits to be sent to the serial port on the pi.  Measurements are sent from the ATMega chip using [the RF12 packet structure](https://jeelabs.org/2011/06/09/rf12-packet-format-and-design/) and we modified the firmware to send a packet containing our feature measurement data.  This packet is read in through the serial port on the pi by a Python script which decodes/cleans the packet and performs the appliance classification.  
+To build the electronic signature of an appliance we modified the existing firmware on the EmonPi to collect the features necessary and sample at a sufficient rate.  Besides voltage and current, these features include phase angle, power factor, real power, reactive power, and apparent power.  We calibrated the voltage and current measurements using [a Kill-A-Watt meter](http://www.p3international.com/products/p4400.html) to verify that our measurements were accurate.  Built-in functions in the Emonpi were enabled to remove any noise present in the measurements.  The measurements are made using the ATMega shield attached to the EmonPi and converted into bits to be sent to the serial port on the pi.  Measurements are sent from the ATMega chip using [the RF12 packet structure](https://jeelabs.org/2011/06/09/rf12-packet-format-and-design/) and we modified the firmware to send a packet containing our feature measurement data.  This packet is read in through the serial port on the pi by a Python script which decodes/cleans the packet and performs the appliance classification.  
 
+### Default EmonPi system diagram
 ![https://wiki.openenergymonitor.org/index.php/EmonPi](https://user-images.githubusercontent.com/7257165/54460789-cbccbd00-4727-11e9-8ed1-ccdff6085114.png)
 
+### Modified EmonPi system diagram
 
 
 # Data Cleaning
